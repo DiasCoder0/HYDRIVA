@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "Dias Faizullah Parvez",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 104.8,
+      "left": -229,
+      "rotate": 270,
+      "attrs": { "color": "cyan" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -13.2,
+      "left": -159.4,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -185.6,
+      "left": 312.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -212.5, "left": 19, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 53.1,
+      "left": 288.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 225.9,
+      "left": -117.9,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v19.2", "h-67.6", "v172.8" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v28.8", "h76.8", "v124.8" ] ],
+    [ "esp:3V3", "pot1:VCC", "red", [ "v-57.6", "h130.59" ] ],
+    [ "esp:5", "ultrasonic1:TRIG", "green", [ "h52.84", "v-19.2", "h172.8" ] ],
+    [ "esp:18", "ultrasonic1:ECHO", "green", [ "h0" ] ],
+    [ "esp:GND.3", "ultrasonic1:GND", "black", [ "h33.64", "v28.8", "h192" ] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "v19.2", "h283.39", "v-134.4" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-86.4", "v211.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-115.2", "v173.1" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "esp:3V3", "lcd1:VCC", "red", [ "v-67.2", "h168.19", "v-105.7" ] ],
+    [ "esp:27", "led1:A", "green", [ "h0" ] ],
+    [ "esp:26", "led2:A", "green", [ "h0" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h0" ] ],
+    [ "esp:GND.1", "led2:C", "black", [ "h0" ] ],
+    [ "esp:25", "bz1:2", "green", [ "h-23.81", "v162.8" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "h28.8", "v-124.8" ] ]
+  ],
+  "dependencies": {}
+}
